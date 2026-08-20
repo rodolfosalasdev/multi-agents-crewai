@@ -18,16 +18,20 @@ dependencies = [
   "python-dotenv>=1.0.1",
   "typer>=0.15.1",
   "rich>=13.9.4",
+  "fastapi>=0.115.6",
+  "uvicorn>=0.34.0",
 ]
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8.3.4",
   "pytest-mock>=3.14.0",
+  "httpx>=0.28.1",
 ]
 
 [project.scripts]
 multi-agents = "multi_agents.cli:app"
+multi-agents-api = "uvicorn multi_agents.api:app"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/multi_agents"]
